@@ -13,3 +13,20 @@
 التكاثر: يتم اختيار الأفراد الأفضل للتكاثر، حيث يتم دمج خصائصهم لإنشاء جيل جديد من الشبكات العصبية.
 تكرار العملية: تتكرر هذه العملية لعدة أجيال، مما يسمح للخوارزمية بتحسين الشبكات العصبية بمرور الوقت.
 عرض النتائج: يتم عرض أفضل الشبكات العصبية على الشاشة، مما يسمح للمستخدم بمشاهدة كيفية تطور أداء السيارات.
+
+---
+
+## In English
+
+A car that learns to drive a track by itself, using NEAT neuroevolution.
+
+The simulation is drawn with Pygame. Each car reads eight distance rays plus its own speed (nine inputs) and outputs four commands: accelerate, brake, steer left, steer right. Every generation, the networks are scored by how far they get and how fast, and the best ones breed the next generation. The NEAT settings (population size, fitness thresholds and so on) live in `config.txt`.
+
+### Run it
+
+```bash
+pip install pygame neat-python
+python main.py
+```
+
+The window shows the road, the cars and a live drawing of the best network, generation by generation. Close the window to stop.
