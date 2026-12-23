@@ -270,6 +270,13 @@ run above skipped the drawing to go faster. In each frame the left side is the
 network of the best car of that generation, with its nine inputs and four
 outputs, and the road is drawn from the point of view of the best car.
 
+## Technical decisions
+
+- **NEAT rather than gradient descent.** There is no dataset and no labels here; the track scores each car, and the population improves by selection.
+- **Nine inputs and four outputs.** Eight distance rays plus the car's own speed is enough to drive this track, and small enough that a generation runs in seconds.
+- **Pygame for the simulation**, so training is something you can watch rather than a number in a terminal.
+- **Fitness from distance and speed together**, because distance alone rewards a car that crawls to the finish.
+
 ## Limitations
 
 - One road generator, one difficulty. The car learns the road it is given and the
