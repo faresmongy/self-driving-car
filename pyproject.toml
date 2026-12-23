@@ -13,3 +13,7 @@ select = ["E4", "E7", "E9", "F"]
 # was written. Turning those into explicit imports would touch every line of
 # the simulation, so the star-import warnings are off here instead.
 ignore = ["F403", "F405"]
+
+[tool.pytest.ini_options]
+# The tests run from the repository root, where the modules and imgs/ are.
+testpaths = ["tests"]
