@@ -6,6 +6,7 @@ from road import Road
 from world import World
 from NN import NN
 from variables import *
+from rules import fitness_gain, is_dead
 py.font.init()
 bg = py.Surface((WIN_WIDTH, WIN_HEIGHT))
 bg.fill(GRAY)
@@ -64,14 +65,14 @@ def main(genomes = [], config = []):
             car.commands = nets[i].activate(tuple(input))
             y_old = car.y
             (x, y) = car.move(road,t)
-            if t>10 and (car.detectCollision(road) or y > world.getBestCarPos()[1] + BAD_GENOME_TRESHOLD or y>y_old or car.vel < 0.1): #il t serve a evitare di eliminare macchine nei primi tot frame (nei primi frame getCollision() restituisce sempre true)
+            if is_dead(car, road, y, y_old, world.getBestCarPos()[1], t):
                 ge[i].fitness -= 1
                 cars.pop(i)
                 nets.pop(i)
                 ge.pop(i)
                 NNs.pop(i)
             else:
-                ge[i].fitness += -(y - y_old)/100 + car.vel*SCORE_VEL_MULTIPLIER
+                ge[i].fitness += fitness_gain(y, y_old, car.vel)
                 if(ge[i].fitness > world.getScore()):
                     world.updateScore(ge[i].fitness)
                     world.bestNN = NNs[i]
