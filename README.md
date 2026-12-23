@@ -174,10 +174,13 @@ display, `scripts/headless_run.py --generations 400 --no-render --csv
 docs/training-results.csv`. The run was stopped after 115 generations to fit the
 time available, so these are 115 real generations, not 400. Every number below
 comes from the run's own log; the full per-generation table is in
-[docs/training-results.csv](docs/training-results.csv).
+[docs/training-results.csv](docs/training-results.csv). Generation numbers are
+the ones NEAT prints and the CSV keeps, starting at 0, so the run covered
+generations 0 to 114.
 
 | Generation | Best fitness | Mean fitness | Nodes | Connections |
 | --- | --- | --- | --- | --- |
+| 0 | 1.87 | 0.10 | 4 | 36 |
 | 1 | 2.36 | 0.15 | 4 | 35 |
 | 5 | 23.88 | 6.20 | 4 | 33 |
 | 10 | 114.63 | 19.60 | 4 | 26 |
@@ -193,7 +196,7 @@ comes from the run's own log; the full per-generation table is in
   connections. That is 43,600 pixels of forward progress in one generation, about
   4,300 frames of driving.
 - **Last generation: best 334.61, mean 61.58.** The best score is not monotonic:
-  it climbs from 2.36 at generation 1 to a peak at 69, then moves between roughly
+  it climbs from 1.87 at generation 0 to a peak at 69, then moves between roughly
   100 and 350.
 - **115 generations took 9.6 minutes** of generation time on one core with the
   drawing turned off, about 5 seconds a generation.
