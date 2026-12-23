@@ -1,9 +1,5 @@
 name: CI
 
-# There is no test suite: the program opens a Pygame window and evolves until it
-# is closed. This workflow checks that every module compiles and that the code
-# passes the linter.
-
 on:
   push:
     branches: [main]
@@ -27,3 +23,20 @@ jobs:
 
       - name: Compile check
         run: python -m compileall -q .
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: Test
+        run: pytest -q

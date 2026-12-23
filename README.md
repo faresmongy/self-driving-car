@@ -255,6 +255,42 @@ Ten seconds of a recorded run: the cars of a generation driving up the road, and
 the network of the best car drawn on the left. The frames were saved from the
 Pygame window by `scripts/headless_run.py` and put together at 10 frames a second.
 
+## Tests
+
+32 tests with pytest, from the repository root:
+
+```bash
+pip install -r requirements.txt pytest
+pytest -q
+```
+
+They need no window: `conftest.py` points SDL at its dummy driver before pygame
+starts. What they check:
+
+- **The ray casting.** A wall 50 pixels ahead reads 50 in the sensor that faces
+  it and 70.7 in the two diagonal sensors, moving the wall to 100 pixels moves
+  every reading, and a ray that hits nothing keeps the full 200.
+- **The inputs.** Eight distances normalised as `1 - d / 200`, and the speed
+  appended as the ninth input, which is the line `main.py` adds.
+- **The fitness.** 100 pixels forward is one point, driving backwards loses
+  points, and the speed term adds nothing because `SCORE_VEL_MULTIPLIER` is zero.
+- **The four kill rules.** Collision, 200 pixels behind the best car, moving
+  backwards, and stopping, plus the ten-frame grace at the start of a generation.
+- **The output to action mapping.** A command needs a value above 0.5 and larger
+  than its opposite; exactly 0.5 does nothing, and a tie does nothing.
+- **The physics.** Acceleration, friction, braking beating acceleration when it
+  is the stronger output, both speed clamps, the 2 degree turn, and movement
+  along the heading.
+- **Collision.** A car in the middle of the road does not collide; a car sitting
+  on the border does.
+
+The rules the loop applies used to sit inline in `main.py`; they now live in
+`rules.py`, which is the only change made for testing. The loop itself is not
+unit tested: it needs a display and a whole population, and what it does is
+apply those rules.
+
+The workflow runs ruff, a compile check and these tests.
+
 ## Screenshots
 
 Frames saved from `scripts/headless_run.py` with the drawing on, so they are the
@@ -286,8 +322,8 @@ outputs, and the road is drawn from the point of view of the best car.
 - Nothing is saved. The population starts from scratch every run and the winning
   genome is not written to disk, so a run cannot be resumed or replayed.
 - The run is not seeded, so two runs with the same settings end differently.
-- There are no automated tests. The CI workflow compiles every module and runs
-  ruff.
+- The tests cover the rules and the pieces of physics the loop uses, not the
+  generation loop itself, the road generator's spline output or the drawing.
 - The `config.txt` values were chosen by hand; there is no script that searches
   for better ones.
 
