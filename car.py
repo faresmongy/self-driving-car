@@ -32,7 +32,7 @@ class Car:
                 try:
                     if mask.get_at((int(x),int(y))):
                         return True
-                except IndexError as error:
+                except IndexError:
                     continue
         return False
     def getInputs(self, world, road):      

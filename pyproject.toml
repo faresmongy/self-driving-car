@@ -1,0 +1,15 @@
+# Tooling configuration only: the simulation runs from main.py, so there is no
+# [project] table here.
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+# The modules share one set of constants and helpers through
+# `from variables import *` and `from road import *`, which is how the project
+# was written. Turning those into explicit imports would touch every line of
+# the simulation, so the star-import warnings are off here instead.
+ignore = ["F403", "F405"]

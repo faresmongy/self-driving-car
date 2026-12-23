@@ -94,6 +94,7 @@ def run(config_path):
     stats =neat.StatisticsReporter()
     p.add_reporter(stats)
     winner = p.run(main, 20000)
+    print("Best genome of the run, fitness:", winner.fitness)
 
 if __name__ == "__main__":
     local_dir = os.path.dirname(__file__)
