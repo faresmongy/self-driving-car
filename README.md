@@ -247,6 +247,14 @@ python scripts/headless_run.py --generations 60 --capture-dir docs/screenshots
 about the physics, so the same run is much faster. `--capture-dir` saves real
 frames of the simulation as PNG.
 
+## The simulation running
+
+![The simulation running: cars driving up the road with the best network drawn on the left](docs/screenshots/simulation.gif)
+
+Ten seconds of a recorded run: the cars of a generation driving up the road, and
+the network of the best car drawn on the left. The frames were saved from the
+Pygame window by `scripts/headless_run.py` and put together at 10 frames a second.
+
 ## Screenshots
 
 Frames saved from `scripts/headless_run.py` with the drawing on, so they are the

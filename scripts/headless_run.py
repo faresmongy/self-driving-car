@@ -35,7 +35,7 @@ class NoSleepClock:
         return 0
 
 
-state = {"path": None, "capture_at": 0, "frame": 0, "saved": []}
+state = {"path": None, "capture_at": 0, "frame": 0, "saved": [], "rec_dir": "", "rec_frames": 0, "rec_saved": 0}
 
 
 def capture_on_update(*args, **kwargs):
@@ -46,6 +46,13 @@ def capture_on_update(*args, **kwargs):
         print(f"  saved frame {state['frame']} to {state['path']}", flush=True)
         state["saved"].append(state["path"])
         state["path"] = None
+    if state["rec_dir"] and state["rec_saved"] < state["rec_frames"]:
+        frame_path = os.path.join(state["rec_dir"], f"frame-{state['rec_saved']:04d}.png")
+        pygame.image.save(pygame.display.get_surface(), frame_path)
+        state["rec_saved"] += 1
+        if state["rec_saved"] == state["rec_frames"]:
+            print(f"  recorded {state['rec_saved']} frames in {state['rec_dir']}", flush=True)
+            state["rec_dir"] = ""
 
 
 def parse_gens(text):
@@ -59,6 +66,9 @@ def main():
     parser.add_argument("--capture-gens", default="1,50,200", help="generations to photograph")
     parser.add_argument("--capture-at", type=int, default=60, help="frame of the generation to save")
     parser.add_argument("--csv", default="", help="write per-generation results here")
+    parser.add_argument("--record-dir", default="", help="save every frame of one generation here")
+    parser.add_argument("--record-generation", type=int, default=1)
+    parser.add_argument("--record-frames", type=int, default=300)
     parser.add_argument("--quiet", action="store_true", help="hide NEAT's own report")
     parser.add_argument(
         "--no-render",
@@ -96,6 +106,11 @@ def main():
     def eval_genomes(genomes, cfg):
         generation = len(rows) + 1
         state["frame"] = 0
+        if args.record_dir and generation == args.record_generation:
+            os.makedirs(args.record_dir, exist_ok=True)
+            state["rec_dir"] = args.record_dir
+            state["rec_frames"] = args.record_frames
+            state["rec_saved"] = 0
         if generation in capture_gens:
             state["path"] = os.path.join(args.capture_dir, f"generation-{generation:03d}.png")
             state["capture_at"] = args.capture_at
